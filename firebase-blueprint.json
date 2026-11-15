@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with wealth metrics and settings",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "totalBalance": { "type": "number" },
+        "monthlyIncome": { "type": "number" },
+        "monthlyExpenses": { "type": "number" },
+        "monthlySavings": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "points": { "type": "number" },
+        "currency": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "name", "email"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Income or expense transaction record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "merchant": { "type": "string" },
+        "category": { "type": "string" },
+        "method": { "type": "string" },
+        "amount": { "type": "number" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "icon": { "type": "string" },
+        "colorClass": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "merchant", "category", "amount"]
+    },
+    "Budget": {
+      "title": "Budget",
+      "description": "Spending envelope budget",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "spent": { "type": "number" },
+        "limit": { "type": "number" },
+        "percentage": { "type": "number" },
+        "color": { "type": "string" },
+        "icon": { "type": "string" }
+      },
+      "required": ["userId", "name", "limit"]
+    },
+    "Goal": {
+      "title": "Goal",
+      "description": "Financial goal or sinking fund",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "currentAmount": { "type": "number" },
+        "targetAmount": { "type": "number" },
+        "currency": { "type": "string" },
+        "targetDate": { "type": "string" },
+        "monthlyAllocation": { "type": "string" },
+        "percentage": { "type": "number" },
+        "isOnTrack": { "type": "boolean" },
+        "icon": { "type": "string" }
+      },
+      "required": ["userId", "title", "targetAmount"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Wishlist and affordability item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "price": { "type": "number" },
+        "isAffordable": { "type": "boolean" },
+        "category": { "type": "string" }
+      },
+      "required": ["userId", "title", "price"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile document"
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": "Transaction",
+      "description": "Transactions belonging to a user"
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": "Budget",
+      "description": "Budget envelopes belonging to a user"
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": "Goal",
+      "description": "Goals belonging to a user"
+    },
+    "/users/{userId}/wishlist/{wishId}": {
+      "schema": "WishlistItem",
+      "description": "Wishlist items belonging to a user"
+    }
+  }
+}

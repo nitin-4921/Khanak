@@ -1,0 +1,6 @@
+{
+  "name": "Khanak - Personal Finance & Bento Wealth Engine",
+  "description": "Tactile bento-grid personal finance dashboard featuring cashflow analytics, algorithmic purchase simulator, financial copilot stress-testing, and gamified discipline milestones.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

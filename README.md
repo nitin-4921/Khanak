@@ -180,7 +180,7 @@ Make sure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/nitin-4921/Khanak
 ```
 
 Navigate to the project directory:
